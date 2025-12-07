@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "FanSafe",
+    "description": "Safe K-pop Trading Platform"
+  },
+  "common": {
+    "viewDetails": "View Details",
+    "loading": "Loading...",
+    "error": "Something went wrong"
+  },
+  "listing": {
+    "aiVerified": "AI Verified",
+    "trustScore": "Trust Score",
+    "suspicious": "Suspicious",
+    "priceWarning": "Price is {{percent}}% higher than average"
+  },
+  "nav": {
+    "home": "Home",
+    "browse": "Browse",
+    "verify": "Verify"
+  }
+}

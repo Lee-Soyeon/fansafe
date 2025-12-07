@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "粉丝安全",
+    "description": "安全的K-pop交易平台"
+  },
+  "common": {
+    "viewDetails": "查看详情",
+    "loading": "加载中...",
+    "error": "发生错误"
+  },
+  "listing": {
+    "aiVerified": "AI已验证",
+    "trustScore": "信任评分",
+    "suspicious": "可疑",
+    "priceWarning": "价格比平均高{{percent}}%"
+  },
+  "nav": {
+    "home": "首页",
+    "browse": "浏览",
+    "verify": "验证"
+  }
+}

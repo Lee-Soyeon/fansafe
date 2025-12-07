@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "팬세이프",
+    "description": "안전한 K-pop 거래 플랫폼"
+  },
+  "common": {
+    "viewDetails": "자세히 보기",
+    "loading": "로딩 중...",
+    "error": "오류가 발생했습니다"
+  },
+  "listing": {
+    "aiVerified": "AI 검증 완료",
+    "trustScore": "신뢰도 점수",
+    "suspicious": "의심스러움",
+    "priceWarning": "평균보다 {{percent}}% 높은 가격입니다"
+  },
+  "nav": {
+    "home": "홈",
+    "browse": "둘러보기",
+    "verify": "검증하기"
+  }
+}
