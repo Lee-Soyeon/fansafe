@@ -169,7 +169,7 @@ export async function analyzeListingText(
   validateInput(text);
 
   const completion = await openai.beta.chat.completions.parse({
-    model: 'gpt-4o', // Latest GPT-4o model for best performance
+    model: 'gpt-5', // Latest GPT-5 model for superior performance
     messages: [
       {
         role: 'system',

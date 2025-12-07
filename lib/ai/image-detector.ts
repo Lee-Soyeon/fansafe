@@ -196,7 +196,7 @@ export async function verifyPhotocardImage(imageUrl: string): Promise<ImageAnaly
   validateImageUrl(imageUrl);
 
   const completion = await openai.beta.chat.completions.parse({
-    model: 'gpt-4o', // Latest GPT-4o model with best vision capabilities
+    model: 'gpt-5', // Latest GPT-5 model with superior vision capabilities
     messages: [
       {
         role: 'system',
