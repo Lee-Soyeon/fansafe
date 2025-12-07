@@ -6,7 +6,7 @@ export interface TextAnalysisResult {
   isSuspicious: boolean;
   riskLevel: 'low' | 'medium' | 'high';
   flags: string[];
-  translatedText?: string;
+  translatedText: string | null;
   reasoning: string;
 }
 
