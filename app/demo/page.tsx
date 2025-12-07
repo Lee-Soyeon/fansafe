@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import TextAnalysisResult from '@/components/TextAnalysisResult';
 import ImageAnalysisResult from '@/components/ImageAnalysisResult';
 
@@ -60,14 +61,14 @@ export default function DemoPage() {
       {/* Header */}
       <div className="navbar bg-base-100 shadow-lg">
         <div className="flex-1">
-          <a href="/" className="btn btn-ghost text-xl">
+          <Link href="/" className="btn btn-ghost text-xl">
             FanSafe
-          </a>
+          </Link>
         </div>
         <div className="flex-none">
-          <a href="/" className="btn btn-ghost">
+          <Link href="/" className="btn btn-ghost">
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
 
