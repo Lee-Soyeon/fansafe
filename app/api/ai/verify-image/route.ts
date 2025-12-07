@@ -5,6 +5,7 @@ import { verifyImageSchema } from '@/lib/validations/listing';
 /**
  * POST /api/ai/verify-image
  * Verify photocard image authenticity
+ * Supports both URL and base64 image data
  */
 export async function POST(req: NextRequest) {
   try {
@@ -19,10 +20,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { imageUrl } = validation.data;
+    const { imageUrl, imageData } = validation.data;
 
-    // Verify image with AI
-    const result = await verifyPhotocardImage(imageUrl);
+    // Verify image with AI - supports both URL and base64
+    const result = await verifyPhotocardImage({ imageUrl, imageData });
 
     return NextResponse.json({
       success: true,
