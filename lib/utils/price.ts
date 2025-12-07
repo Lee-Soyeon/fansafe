@@ -1,18 +1,25 @@
 import { Currency } from '@/lib/db/schema';
 
 /**
+ * Validate that a number is a valid price value
+ */
+function validatePrice(value: number, name: string = 'Price'): void {
+  if (isNaN(value)) {
+    throw new Error(`${name} must be a valid number`);
+  }
+  if (!isFinite(value)) {
+    throw new Error(`${name} must be a finite number`);
+  }
+  if (value < 0) {
+    throw new Error(`${name} cannot be negative`);
+  }
+}
+
+/**
  * Convert price from dollars to cents
  */
 export function dollarsToCents(dollars: number): number {
-  if (isNaN(dollars)) {
-    throw new Error('Price must be a valid number');
-  }
-  if (!isFinite(dollars)) {
-    throw new Error('Price must be a finite number');
-  }
-  if (dollars < 0) {
-    throw new Error('Price cannot be negative');
-  }
+  validatePrice(dollars, 'Price');
   return Math.round(dollars * 100);
 }
 
