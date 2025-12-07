@@ -159,11 +159,15 @@ export const listingQuerySchema = z.object({
   offset: z.number().int().min(0).default(0),
 });
 
-// AI verification request
+// AI verification request - supports both URL and base64 file upload
 export const verifyImageSchema = z.object({
-  imageUrl: z.string().url('Must be a valid image URL'),
+  imageUrl: z.string().url('Must be a valid image URL').optional(),
+  imageData: z.string().optional(), // Base64 encoded image data
   listingId: z.number().int().positive().optional(),
-});
+}).refine(
+  (data) => data.imageUrl || data.imageData,
+  { message: 'Either imageUrl or imageData must be provided' }
+);
 
 export const verifyTextSchema = z.object({
   text: z.string().min(10).max(2000),
