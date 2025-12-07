@@ -4,6 +4,15 @@ import { Currency } from '@/lib/db/schema';
  * Convert price from dollars to cents
  */
 export function dollarsToCents(dollars: number): number {
+  if (isNaN(dollars)) {
+    throw new Error('Price must be a valid number');
+  }
+  if (!isFinite(dollars)) {
+    throw new Error('Price must be a finite number');
+  }
+  if (dollars < 0) {
+    throw new Error('Price cannot be negative');
+  }
   return Math.round(dollars * 100);
 }
 
