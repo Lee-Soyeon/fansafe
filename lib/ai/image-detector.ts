@@ -241,7 +241,7 @@ Remember: Better to warn about a legitimate seller than to miss a scammer.`,
       },
     ],
     response_format: zodResponseFormat(ImageAnalysisSchema, 'image_analysis'),
-    temperature: 0.1, // Very low temperature for strict, consistent analysis
+    // GPT-5 uses default temperature (1) - custom values not supported
   });
 
   const result = completion.choices[0].message.parsed;

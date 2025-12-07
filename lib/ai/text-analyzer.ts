@@ -196,7 +196,7 @@ Remember: Better to over-flag than miss a scammer. Buyer safety is paramount.`,
       },
     ],
     response_format: zodResponseFormat(TextAnalysisSchema, 'text_analysis'),
-    temperature: 0.1, // Very low temperature for consistent, strict analysis
+    // GPT-5 uses default temperature (1) - custom values not supported
   });
 
   const result = completion.choices[0].message.parsed;
