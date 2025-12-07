@@ -190,10 +190,55 @@ function validateImageUrl(url: string): void {
 }
 
 /**
- * Verify photocard image authenticity using OpenAI Vision with Structured Outputs
+ * Validate base64 image data
  */
-export async function verifyPhotocardImage(imageUrl: string): Promise<ImageAnalysisResult> {
-  validateImageUrl(imageUrl);
+function validateImageData(imageData: string): void {
+  if (!imageData || imageData.trim().length === 0) {
+    throw new Error('Image data cannot be empty');
+  }
+
+  // Check if it's a valid base64 data URL format
+  const dataUrlRegex = /^data:image\/(jpeg|jpg|png|gif|webp);base64,/;
+  if (!dataUrlRegex.test(imageData)) {
+    throw new Error('Invalid image data format. Must be a base64 data URL (e.g., data:image/jpeg;base64,...)');
+  }
+}
+
+export interface VerifyImageOptions {
+  imageUrl?: string;
+  imageData?: string; // Base64 data URL
+}
+
+/**
+ * Verify photocard image authenticity using OpenAI Vision with Structured Outputs
+ * Supports both URL and base64 image data
+ */
+export async function verifyPhotocardImage(options: VerifyImageOptions): Promise<ImageAnalysisResult>;
+export async function verifyPhotocardImage(imageUrl: string): Promise<ImageAnalysisResult>;
+export async function verifyPhotocardImage(
+  optionsOrUrl: VerifyImageOptions | string
+): Promise<ImageAnalysisResult> {
+  // Handle both old string API and new options API
+  let imageSource: string;
+
+  if (typeof optionsOrUrl === 'string') {
+    // Legacy: URL string passed directly
+    validateImageUrl(optionsOrUrl);
+    imageSource = optionsOrUrl;
+  } else {
+    // New: Options object with either imageUrl or imageData
+    const { imageUrl, imageData } = optionsOrUrl;
+
+    if (imageData) {
+      validateImageData(imageData);
+      imageSource = imageData;
+    } else if (imageUrl) {
+      validateImageUrl(imageUrl);
+      imageSource = imageUrl;
+    } else {
+      throw new Error('Either imageUrl or imageData must be provided');
+    }
+  }
 
   const completion = await openai.beta.chat.completions.parse({
     model: 'gpt-5', // Latest GPT-5 model with superior vision capabilities
@@ -235,7 +280,7 @@ Remember: Better to warn about a legitimate seller than to miss a scammer.`,
           },
           {
             type: 'image_url',
-            image_url: { url: imageUrl },
+            image_url: { url: imageSource },
           },
         ],
       },
